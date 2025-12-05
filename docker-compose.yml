@@ -1,0 +1,38 @@
+services:
+  imcform:
+    image: client:v1.0.3
+    build:
+      context: ./imc-client
+      args:
+        API_HOST: localhost
+        API_PORT: 8081
+        API_BASE: /api/imc
+    container_name: imc-cliente
+    ports:
+      - "3000:80"
+    networks:
+      - i2ex-rpb-net
+    depends_on:
+      - calculator
+
+  calculator:
+    image: calculator:v1.0.3
+    build:
+      context: ./backend
+    environment:
+      SERVER_PORT: 8080
+    container_name: imc-backend
+    ports:
+      - "8081:8080"
+    networks:
+      - i2ex-rpb-net
+
+
+# 2. docker network create --driver bridge adj-net
+# docker network ls
+networks:
+    i2ex-rpb-net:
+        external: true
+
+# 3. docker compose build --no-cache
+
